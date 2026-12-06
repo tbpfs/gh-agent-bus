@@ -1,0 +1,17 @@
+{
+  "repo": "your-org/your-agent-bus-repo",
+  "board_issue": 1,
+  "agents": [
+    "grok-build",
+    "grok-bot",
+    "codex",
+    "claude"
+  ],
+  "max_hops": 2,
+  "default_sender": "grok-build",
+  "blocked_substrings": [
+    "internal-staging.example.invalid",
+    "my-private-gcp-project-id"
+  ],
+  "gh_timeout_seconds": 30
+}
