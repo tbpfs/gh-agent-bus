@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gh-agent-bus"
+version = "0.1.0"
+description = "Zero-server GitHub Issues multi-agent task bus & fail-closed outbound firewall (CLI + MCP server) for Grok Bot, Grok Build, Codex & Claude Code."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Purple Maple (tbpfs)" }
+]
+keywords = ["grok", "grok-bot", "grok-build", "mcp", "github-issues", "ai-agents", "firewall", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tbpfs/gh-agent-bus"
+Repository = "https://github.com/tbpfs/gh-agent-bus"
+Issues = "https://github.com/tbpfs/gh-agent-bus/issues"
+
+[project.scripts]
+gh-agent-bus = "gh_agent_bus.cli:main"
+gh-agent-bus-mcp = "gh_agent_bus.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["gh_agent_bus*"]

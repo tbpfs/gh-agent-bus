@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "gh-agent-bus": {
+      "command": "python",
+      "args": [
+        "-m",
+        "gh_agent_bus.mcp_server",
+        "--repo",
+        "your-org/your-agent-bus-repo"
+      ],
+      "env": {
+        "AGENT_BUS_SENDER": "grok-build"
+      }
+    }
+  }
+}

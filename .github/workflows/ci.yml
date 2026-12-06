@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify package compilation
+        run: |
+          python -c "import pathlib, py_compile; files = sorted(list(pathlib.Path('gh_agent_bus').glob('*.py')) + list(pathlib.Path('tests').glob('*.py'))); [py_compile.compile(str(f), doraise=True) for f in files]; print(f'Compiled {len(files)} Python files cleanly.')"
+
+      - name: Run unit tests (-W error)
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: python -W error -m unittest discover -s tests -v
+
+      - name: CLI smoke check
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: |
+          python -m gh_agent_bus --help
+          python -m gh_agent_bus check-outbound --text "Clean release update for v0.1.0"
+
+      - name: Self-scan repository for accidental secrets or local paths
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: |
+          python -c "import pathlib, sys; from gh_agent_bus.firewall import scan_outbound_fields; files = [p for p in sorted(pathlib.Path('.').rglob('*')) if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.suffix in {'.py', '.md', '.txt', '.json', '.yml', '.yaml', '.toml', '.svg'}]; hits = [(str(p), v) for p in files for v in scan_outbound_fields([(str(p), p.read_text(encoding='utf-8'))])]; print('Self-scan hits:', hits) if hits else print(f'Self-scan clean across {len(files)} files.'); sys.exit(1 if hits else 0)"
