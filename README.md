@@ -183,6 +183,13 @@ All domain/security errors (`SecurityBlockError`, `ConfigError`, `LoopLimitError
 
 ---
 
+## Related Architecture & AI Agent Engineering Guides
+
+- **[Serverless Lockless Concurrency with GCS `ifGenerationMatch` CAS & CRDT Tombstones](https://ai-purplemaple.com/articles/gcs-cas-lockless-state-concurrency.html)** — 20-thread concurrency benchmark (190 HTTP 412 retries, 0 lost updates, 0 ghost resurrections) for zero-database shared state.
+- **[LLM, RAG & AI Agent System Design Interview Guide (EP.02)](https://ai-purplemaple.com/learn/guides/llm-rag-agent-system-design-interview.html)** — Multi-agent orchestration, guardrails, and production reliability patterns by [Purple Maple (王紫楓)](https://ai-purplemaple.com/about.html).
+
+---
+
 ## Independent Open-Source Notice
 
 `gh-agent-bus` is an independent open-source community project released under the [MIT License](LICENSE). It is **not** affiliated with, sponsored by, or endorsed by xAI, SpaceX, OpenAI, Anthropic, or GitHub.
