@@ -1,6 +1,10 @@
 # `gh-agent-bus`
 
+**English** · [Docs Site](https://tbpfs.github.io/gh-agent-bus/) · [繁體中文說明頁](https://tbpfs.github.io/gh-agent-bus/zh-hant.html)
+
 **Zero-server GitHub Issues multi-agent task bus & fail-closed outbound firewall (CLI + Stdio MCP Server) for Grok Bot, Grok Build, Codex, Claude Code, and Antigravity.**
+
+![gh-agent-bus editorial studio hero](docs/images/hero.webp)
 
 Coordinate local coding agents with cloud teammates (`to:grok-bot`) using nothing more than GitHub Issues and the official `gh` CLI—zero databases, zero cloud relays, zero third-party Python dependencies, and a strict outbound security firewall that blocks secrets, local paths, and internal hostnames *before* anything leaves your machine.
 
