@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">gh-agent-bus Architecture</title>
+  <desc id="desc">Zero-server GitHub Issues multi-agent task bus with fail-closed outbound security firewall and MCP stdio server.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#251321"/>
+      <stop offset="100%" stop-color="#1b1122"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="460" rx="16" fill="url(#bg)"/>
+  <g opacity="0.14" stroke="#64748b" stroke-width="1">
+    <line x1="40" y1="70" x2="920" y2="70"/>
+    <line x1="40" y1="420" x2="920" y2="420"/>
+  </g>
+
+  <!-- Header -->
+  <text x="40" y="42" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">gh-agent-bus — Zero-Server Multi-Agent Bus &amp; Outbound Firewall</text>
+  <text x="40" y="61" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Python 3.10+ Stdlib Only  |  CLI + JSON-RPC 2.0 Stdio MCP  |  Fail-Closed Security</text>
+
+  <!-- Column 1: Local Coding Agents -->
+  <rect x="40" y="105" width="210" height="235" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="145" y="133" text-anchor="middle" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Local Coding Agents</text>
+  <rect x="58" y="150" width="174" height="36" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="145" y="173" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12.5">Grok Build (TUI / IDE)</text>
+  <rect x="58" y="196" width="174" height="36" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="145" y="219" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12.5">Codex / Claude Code</text>
+  <rect x="58" y="242" width="174" height="36" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="145" y="265" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12.5">Antigravity / Custom CLI</text>
+  <text x="145" y="305" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11">CLI (--json) or</text>
+  <text x="145" y="322" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="11">Stdio MCP (8 tools)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="250" y1="222" x2="298" y2="222" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Column 2: Outbound Firewall & Loop Guard -->
+  <rect x="304" y="105" width="228" height="235" rx="12" fill="url(#fw)" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="418" y="133" text-anchor="middle" fill="#fb7185" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Fail-Closed Firewall</text>
+  <text x="418" y="153" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="11">Runs BEFORE gh subprocess</text>
+  <rect x="322" y="170" width="192" height="44" rx="7" fill="#2a1626" stroke="#881337"/>
+  <text x="418" y="189" text-anchor="middle" fill="#ffe4e6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Secret &amp; Token Blocker</text>
+  <text x="418" y="205" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="10.5">ghp/ghs/xai/sk/AIza/AWS/PEM</text>
+  <rect x="322" y="222" width="192" height="44" rx="7" fill="#2a1626" stroke="#881337"/>
+  <text x="418" y="241" text-anchor="middle" fill="#ffe4e6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Path &amp; Blocklist Guard</text>
+  <text x="418" y="257" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Win/WSL/macOS/Linux + custom</text>
+  <rect x="322" y="274" width="192" height="44" rx="7" fill="#2a1626" stroke="#881337"/>
+  <text x="418" y="293" text-anchor="middle" fill="#ffe4e6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Hop &amp; Stdin Safety</text>
+  <text x="418" y="309" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, Consolas, monospace" font-size="10.5">hop &lt;= max_hops | --body-file -</text>
+
+  <!-- Blocked branch downward -->
+  <line x1="418" y1="340" x2="418" y2="372" stroke="#fb7185" stroke-width="1.8" marker-end="url(#arrowRose)"/>
+  <rect x="304" y="376" width="228" height="32" rx="6" fill="#3b0d1b" stroke="#fb7185"/>
+  <text x="418" y="396" text-anchor="middle" fill="#fecdd3" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Blocked -&gt; Exit 3 / MCP isError:true</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="532" y1="222" x2="578" y2="222" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Column 3: GitHub Issues Bus -->
+  <rect x="584" y="105" width="160" height="235" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="664" y="133" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">GitHub Issues</text>
+  <text x="664" y="151" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11">Zero-Server State</text>
+  <rect x="598" y="168" width="132" height="34" rx="6" fill="#132a24" stroke="#065f46"/>
+  <text x="664" y="189" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Board Issue #1</text>
+  <rect x="598" y="210" width="132" height="34" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="664" y="231" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, Consolas, monospace" font-size="11.5">to:&lt;agent&gt;</text>
+  <rect x="598" y="252" width="132" height="34" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="664" y="273" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="11.5">status:todo/done</text>
+  <rect x="598" y="294" width="132" height="34" rx="6" fill="#2e1810" stroke="#9a3412"/>
+  <text x="664" y="315" text-anchor="middle" fill="#fdba74" font-family="ui-monospace, Consolas, monospace" font-size="11.5">need:human</text>
+
+  <!-- Arrow 3 -> 4 (Grok Bot + Human) -->
+  <line x1="744" y1="185" x2="788" y2="185" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <line x1="744" y1="305" x2="788" y2="305" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Column 4: Cloud Teammate & Human -->
+  <rect x="794" y="105" width="126" height="142" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="857" y="135" text-anchor="middle" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Cloud Teammate</text>
+  <rect x="806" y="150" width="102" height="38" rx="6" fill="#1e1b4b" stroke="#4c1d95"/>
+  <text x="857" y="173" text-anchor="middle" fill="#ede9fe" font-family="ui-monospace, Consolas, monospace" font-size="12">Grok Bot</text>
+  <text x="857" y="208" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Polls to:grok-bot</text>
+  <text x="857" y="224" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Closes w/ public URL</text>
+
+  <rect x="794" y="264" width="126" height="76" rx="12" fill="#1c1917" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="857" y="294" text-anchor="middle" fill="#fbbf24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Human Gate</text>
+  <text x="857" y="316" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Reviews need:human</text>
+</svg>

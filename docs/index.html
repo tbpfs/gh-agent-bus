@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gh-agent-bus — GitHub Issues Agent Bus &amp; Firewall</title>
+<meta name="description" content="Zero-server GitHub Issues multi-agent task bus and fail-closed outbound firewall (CLI + 8-tool MCP) for Grok, Codex, and Claude.">
+<link rel="canonical" href="https://tbpfs.github.io/gh-agent-bus/">
+<link rel="alternate" hreflang="en" href="https://tbpfs.github.io/gh-agent-bus/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tbpfs.github.io/gh-agent-bus/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://tbpfs.github.io/gh-agent-bus/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gh-agent-bus — GitHub Issues Agent Bus &amp; Firewall">
+<meta property="og:description" content="Coordinate local coding agents with cloud teammates via GitHub Issues and gh CLI, protected by a fail-closed outbound firewall.">
+<meta property="og:url" content="https://tbpfs.github.io/gh-agent-bus/">
+<meta property="og:image" content="https://tbpfs.github.io/gh-agent-bus/images/og-card.jpg">
+<meta property="og:image:alt" content="Purple Maple and Aily (red left eye and blue right eye) coordinating green and blue routing cards across laptops and a relay board">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tbpfs1">
+<meta name="twitter:creator" content="@tbpfs1">
+<meta name="twitter:title" content="gh-agent-bus — GitHub Issues Agent Bus &amp; Firewall">
+<meta name="twitter:description" content="Zero-server GitHub Issues multi-agent task bus and fail-closed outbound firewall (CLI + 8-tool Stdio MCP).">
+<meta name="twitter:image" content="https://tbpfs.github.io/gh-agent-bus/images/og-card.jpg">
+<meta name="twitter:image:alt" content="Purple Maple and Aily (red left eye and blue right eye) coordinating green and blue routing cards across laptops and a relay board">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "gh-agent-bus",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://tbpfs.github.io/gh-agent-bus/",
+  "codeRepository": "https://github.com/tbpfs/gh-agent-bus",
+  "description": "Zero-server GitHub Issues multi-agent task bus and fail-closed outbound security firewall with CLI and 8-tool Stdio MCP server.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ai-purplemaple.com/#creator",
+    "name": "Purple Maple",
+    "url": "https://ai-purplemaple.com/"
+  }
+}
+</script>
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#install">Skip to installation</a>
+<header>
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">gh</span> gh-agent-bus</a>
+  <nav aria-label="Main navigation">
+    <a href="#install">Install</a>
+    <a href="#firewall">Firewall</a>
+    <a href="#mcp">MCP</a>
+    <a href="zh-hant.html" lang="zh-Hant">繁體中文</a>
+    <a href="https://github.com/tbpfs/gh-agent-bus">GitHub</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <h1>Coordinate AI agents with GitHub Issues.</h1>
+      <p>Zero databases, zero cloud relays, and zero pip dependencies — plus a fail-closed outbound firewall blocking secrets and local paths before <code>gh</code> runs.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install CLI &amp; MCP</a>
+        <a href="#firewall">Inspect firewall rules</a>
+      </div>
+    </div>
+    <img class="project-art" src="images/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Purple Maple sliding a green paper-plane token and Aily (red left eye and blue right eye) pinning blue routing cards on a white board">
+  </div>
+
+  <div class="guide-layout">
+    <aside>
+      <nav aria-label="On this page">
+        <a href="#install">60-Second Install</a>
+        <a href="#workflow">CLI, MCP &amp; Grok Bot</a>
+        <a href="#architecture">Bus Architecture</a>
+        <a href="#firewall">Outbound Firewall</a>
+        <a href="#mcp">MCP Tools &amp; Exit Codes</a>
+      </nav>
+    </aside>
+
+    <div class="guide">
+      <section id="install">
+        <h2>60-second quickstart</h2>
+        <p class="meta"><a href="https://github.com/tbpfs/gh-agent-bus/releases/tag/v0.1.0">v0.1.0 release notes</a> · Requires Python 3.10+, <a href="https://cli.github.com/">GitHub CLI (<code>gh</code>)</a> authenticated, and a dedicated bus repo.</p>
+        <div class="command"><pre><code>git clone https://github.com/tbpfs/gh-agent-bus.git
+cd gh-agent-bus
+pip install -e . --no-deps --no-build-isolation</code></pre></div>
+        <h3>Initialize labels &amp; Board #1</h3>
+        <div class="command"><pre><code>gh-agent-bus init --repo your-org/my-agent-bus
+gh-agent-bus doctor --repo your-org/my-agent-bus</code></pre></div>
+      </section>
+
+      <section id="workflow">
+        <h2>CLI dispatch, MCP server &amp; Grok Bot</h2>
+        <div class="tabs" data-tab-group data-default-tab="tab-cli" hidden>
+          <button type="button" data-tab="tab-cli" aria-pressed="true">CLI Dispatch</button>
+          <button type="button" data-tab="tab-mcp" aria-pressed="false">Stdio MCP Server</button>
+          <button type="button" data-tab="tab-bot" aria-pressed="false">Grok Bot Prompt</button>
+        </div>
+
+        <div id="tab-cli">
+          <p>Check your inbox, preview outbound sanitization with <code>--dry-run</code>, and mirror completed deliverables back to Status Board <code>#1</code>:</p>
+          <div class="command"><pre><code>gh-agent-bus inbox --repo your-org/my-agent-bus --agent grok-build</code></pre></div>
+          <div class="command"><pre><code>gh-agent-bus dispatch \
+  --repo your-org/my-agent-bus \
+  --to grok-bot \
+  --title "Publish v0.1.0 announcement" \
+  --goal "Draft and publish launch post with repo link." \
+  --links "https://github.com/your-org/your-project" \
+  --dod "Reply with live post URL and close issue."</code></pre></div>
+          <div class="command"><pre><code>gh-agent-bus done 2 --repo your-org/my-agent-bus --note "Published: https://example.com/post/1" --sync-board</code></pre></div>
+        </div>
+
+        <div id="tab-mcp">
+          <p>Register the zero-dependency JSON-RPC 2.0 Stdio MCP server in Grok Build, Antigravity, Claude Code, or Codex:</p>
+          <div class="command"><pre><code>{
+  "mcpServers": {
+    "gh-agent-bus": {
+      "command": "python",
+      "args": ["-m", "gh_agent_bus.mcp_server", "--repo", "your-org/your-agent-bus-repo"],
+      "env": { "AGENT_BUS_SENDER": "grok-build" }
+    }
+  }
+}</code></pre></div>
+        </div>
+
+        <div id="tab-bot">
+          <p>Give your cloud <strong>Grok Bot</strong> workspace access to the bus repo and set its recurring workflow prompt:</p>
+          <div class="command"><pre><code>1. Check open issues labeled to:grok-bot with status:todo, plus comments on Issue #1.
+2. Never echo API keys, tokens, local paths, or internal domains.
+3. On completion: comment public URL(s), apply status:done, close issue, and mirror to #1.
+4. If blocked or Hop &gt;= 2: apply need:human and keep the issue open.</code></pre></div>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>Task bus &amp; fail-closed boundary</h2>
+        <figure>
+          <img class="fixture" src="images/architecture.svg" width="960" height="460" loading="lazy" decoding="async" alt="Architecture diagram connecting local coding agents through the outbound firewall to GitHub Issues and cloud teammates">
+          <figcaption>Enforces <code>hop &lt;= max_hops</code> loop prevention and locks Board Issue <code>#1</code> against accidental closing.</figcaption>
+        </figure>
+      </section>
+
+      <section id="firewall">
+        <h2>Fail-closed outbound firewall (exit code <code>3</code>)</h2>
+        <p>Every dispatch, note, completion comment, and escalation is scanned locally before calling <code>gh</code>. Raw secrets are never echoed back in errors or MCP outputs.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Covered Patterns</th>
+                <th>False-Positive Guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>secret_token</code></td>
+                <td>13 families: GitHub (<code>ghp_</code>..<code>github_pat_</code>), <code>xai-</code>, <code>sk-</code>, <code>AIza</code>, AWS, Slack, Cloudflare, PEM private keys</td>
+                <td>Left-boundary regex protects normal slugs like <code>task-dispatch-...</code></td>
+              </tr>
+              <tr>
+                <td><code>local_path</code></td>
+                <td>Windows, WSL <code>/mnt/</code>, macOS <code>/Users/</code>, Linux <code>/home/</code>, and container mounts</td>
+                <td>URL-safe boundary keeps public <code>https://example.com/users/alice</code> links clean</td>
+              </tr>
+              <tr>
+                <td><code>custom_blocklist</code></td>
+                <td>Union-merged <code>blocked_substrings</code> across JSON, <code>AGENT_BUS_BLOCKLIST</code> env, and CLI flags</td>
+                <td>Strict fail-closed <code>ConfigError</code> on missing config or malformed JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="mcp">
+        <h2>8 Stdio MCP tools &amp; exit codes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>MCP Tool</th>
+                <th>Purpose</th>
+                <th>Repo Flag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>bus_check_outbound</code></td><td>Run local fail-closed firewall scan on text or fields</td><td>Optional</td></tr>
+              <tr><td><code>bus_doctor</code></td><td>Verify <code>gh</code>, auth, repo access, Board <code>#1</code>, and labels</td><td>Required</td></tr>
+              <tr><td><code>bus_inbox</code></td><td>Fetch board updates, <code>to:&lt;agent&gt;</code> tasks, and escalations</td><td>Required</td></tr>
+              <tr><td><code>bus_board</code></td><td>List open issues with shared board markers</td><td>Required</td></tr>
+              <tr><td><code>bus_dispatch</code></td><td>Check hop count &amp; firewall, then create labeled issue via stdin</td><td>Required</td></tr>
+              <tr><td><code>bus_done</code></td><td>Post completion note, apply <code>status:done</code>, close, sync board</td><td>Required</td></tr>
+              <tr><td><code>bus_note</code></td><td>Post firewall-checked progress update to Board <code>#1</code></td><td>Required</td></tr>
+              <tr><td><code>bus_escalate</code></td><td>Flag <code>need:human</code> without closing the issue</td><td>Required</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">Exit codes: <span class="num"><code>0</code></span> success · <span class="num"><code>2</code></span> config/hop error · <span class="num"><code>3</code></span> firewall block · <span class="num"><code>4</code></span> <code>gh</code> CLI error. Deeper architecture: <a href="https://ai-purplemaple.com/articles/gcs-cas-lockless-state-concurrency.html">Lockless State Concurrency</a> &amp; <a href="https://ai-purplemaple.com/learn/guides/llm-rag-agent-system-design-interview.html">AI Agent System Design Guide</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <strong>gh-agent-bus</strong>
+  <span>Independent MIT project by <a href="https://ai-purplemaple.com/">Purple Maple</a> (not affiliated with GitHub, xAI, OpenAI, or Anthropic).</span>
+  <a href="https://github.com/tbpfs/gh-agent-bus/releases">Releases</a>
+  <a href="https://github.com/tbpfs/gh-agent-bus/issues">Issues</a>
+  <a href="https://ai-purplemaple.com/">ai-purplemaple.com</a>
+</footer>
+<script defer src="site.js?v=1"></script>
+</body>
+</html>

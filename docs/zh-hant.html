@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gh-agent-bus — 多代理任務匯流排與外洩防火牆</title>
+<meta name="description" content="免架設伺服器的 GitHub Issues 多代理任務匯流排與外洩阻斷防火牆（CLI＋8 項 Stdio MCP 工具），安全串接 Grok Bot、Codex 與 Claude Code。">
+<link rel="canonical" href="https://tbpfs.github.io/gh-agent-bus/zh-hant.html">
+<link rel="alternate" hreflang="en" href="https://tbpfs.github.io/gh-agent-bus/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tbpfs.github.io/gh-agent-bus/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://tbpfs.github.io/gh-agent-bus/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gh-agent-bus — 多代理任務匯流排與外洩防火牆">
+<meta property="og:description" content="只用 GitHub Issues 與官方 gh CLI 協調本機編碼代理與雲端隊友，內建 13 類密鑰與本機路徑外洩阻斷防火牆。">
+<meta property="og:url" content="https://tbpfs.github.io/gh-agent-bus/zh-hant.html">
+<meta property="og:image" content="https://tbpfs.github.io/gh-agent-bus/images/og-card.jpg">
+<meta property="og:image:alt" content="紫楓與擁有觀看者左側緋紅、右側蒼藍異色瞳的艾莉在白板與筆電間協調綠藍任務卡片">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tbpfs1">
+<meta name="twitter:creator" content="@tbpfs1">
+<meta name="twitter:title" content="gh-agent-bus — 多代理任務匯流排與外洩防火牆">
+<meta name="twitter:description" content="免資料庫與中繼伺服器，透過 GitHub Issues 安全調度多 AI 代理與外洩阻斷防火牆。">
+<meta name="twitter:image" content="https://tbpfs.github.io/gh-agent-bus/images/og-card.jpg">
+<meta name="twitter:image:alt" content="紫楓與擁有觀看者左側緋紅、右側蒼藍異色瞳的艾莉在白板與筆電間協調綠藍任務卡片">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "gh-agent-bus",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://tbpfs.github.io/gh-agent-bus/zh-hant.html",
+  "codeRepository": "https://github.com/tbpfs/gh-agent-bus",
+  "description": "免伺服器的 GitHub Issues 多代理任務匯流排與 Fail-Closed 外洩防護防火牆（支援 CLI 與 8 項 Stdio MCP 工具）。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ai-purplemaple.com/#creator",
+    "name": "紫楓 (Purple Maple)",
+    "url": "https://ai-purplemaple.com/"
+  }
+}
+</script>
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#install">跳至安裝步驟</a>
+<header>
+  <a class="brand" href="zh-hant.html"><span class="mark" aria-hidden="true">gh</span> gh-agent-bus</a>
+  <nav aria-label="主導覽列">
+    <a href="#install">安裝</a>
+    <a href="#firewall">防火牆</a>
+    <a href="#mcp">MCP 工具</a>
+    <a href="./" lang="en">English</a>
+    <a href="https://github.com/tbpfs/gh-agent-bus">GitHub</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <h1>用 GitHub Issues 安全串接多個 AI 代理。</h1>
+      <p>零資料庫、零雲端中繼、零第三方 Python 套件，內建「阻斷優先」外洩防火牆在呼叫 <code>gh</code> 前先攔下金鑰與本機路徑。</p>
+      <div class="actions">
+        <a class="primary" href="#install">安裝 CLI 與 MCP</a>
+        <a href="#firewall">查看防火牆規則</a>
+      </div>
+    </div>
+    <img class="project-art" src="images/hero.webp" width="1536" height="1024" fetchpriority="high" alt="紫楓推入綠色紙飛機任務卡，與擁有觀看者左側緋紅、右側蒼藍異色瞳的白瀬アイリ共同張貼藍色任務卡片">
+  </div>
+
+  <div class="guide-layout">
+    <aside>
+      <nav aria-label="本頁目錄">
+        <a href="#install">60 秒安裝與初始化</a>
+        <a href="#workflow">CLI、MCP 與雲端隊友</a>
+        <a href="#architecture">匯流排架構</a>
+        <a href="#firewall">外洩阻斷防火牆</a>
+        <a href="#mcp">MCP 工具與退出碼</a>
+      </nav>
+    </aside>
+
+    <div class="guide">
+      <section id="install">
+        <h2>60 秒安裝與初始化</h2>
+        <p class="meta"><a href="https://github.com/tbpfs/gh-agent-bus/releases/tag/v0.1.0">v0.1.0 發行版說明</a> · 需 Python 3.10+、已驗證的 <a href="https://cli.github.com/">GitHub CLI (<code>gh</code>)</a> 與專用派工倉庫。</p>
+        <div class="command"><pre><code>git clone https://github.com/tbpfs/gh-agent-bus.git
+cd gh-agent-bus
+pip install -e . --no-deps --no-build-isolation</code></pre></div>
+        <h3>建立標籤與共用進度板 #1</h3>
+        <div class="command"><pre><code>gh-agent-bus init --repo your-org/my-agent-bus
+gh-agent-bus doctor --repo your-org/my-agent-bus</code></pre></div>
+      </section>
+
+      <section id="workflow">
+        <h2>CLI 派工、Stdio MCP 與 Grok Bot</h2>
+        <div class="tabs" data-tab-group data-default-tab="tab-cli" hidden>
+          <button type="button" data-tab="tab-cli" aria-pressed="true">CLI 派工指令</button>
+          <button type="button" data-tab="tab-mcp" aria-pressed="false">Stdio MCP 設定</button>
+          <button type="button" data-tab="tab-bot" aria-pressed="false">Grok Bot 提示詞</button>
+        </div>
+
+        <div id="tab-cli">
+          <p>讀取收件匣、先以 <code>--dry-run</code> 預覽外洩掃描，結案時自動同步摘要至共用看板 <code>#1</code>：</p>
+          <div class="command"><pre><code>gh-agent-bus inbox --repo your-org/my-agent-bus --agent grok-build</code></pre></div>
+          <div class="command"><pre><code>gh-agent-bus dispatch \
+  --repo your-org/my-agent-bus \
+  --to grok-bot \
+  --title "Publish v0.1.0 announcement" \
+  --goal "Draft and publish launch post with repo link." \
+  --links "https://github.com/your-org/your-project" \
+  --dod "Reply with live post URL and close issue."</code></pre></div>
+          <div class="command"><pre><code>gh-agent-bus done 2 --repo your-org/my-agent-bus --note "Published: https://example.com/post/1" --sync-board</code></pre></div>
+        </div>
+
+        <div id="tab-mcp">
+          <p>在 Grok Build、Antigravity、Claude Code 或 Codex 加入零依賴 JSON-RPC 2.0 Stdio MCP 伺服器：</p>
+          <div class="command"><pre><code>{
+  "mcpServers": {
+    "gh-agent-bus": {
+      "command": "python",
+      "args": ["-m", "gh_agent_bus.mcp_server", "--repo", "your-org/your-agent-bus-repo"],
+      "env": { "AGENT_BUS_SENDER": "grok-build" }
+    }
+  }
+}</code></pre></div>
+        </div>
+
+        <div id="tab-bot">
+          <p>賦予雲端 <strong>Grok Bot</strong> 存取任務匯流排倉庫之權限，並貼上固定輪詢工作提示詞：</p>
+          <div class="command"><pre><code>1. 巡檢標籤含 to:grok-bot 與 status:todo 的開啟中 Issue，並檢視 #1 最新回覆。
+2. 嚴禁於留言輸出 API 金鑰、本機檔案路徑或內部基礎架構網域。
+3. 完工後回覆公開連結、加上 status:done 關閉 Issue，並同步摘要至 #1。
+4. 若遇阻礙或 Hop &gt;= 2，加上 need:human 標籤並維持開啟等待人類決策。</code></pre></div>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>任務匯流排與防迴圈機制</h2>
+        <figure>
+          <img class="fixture" src="images/architecture.svg" width="960" height="460" loading="lazy" decoding="async" alt="本機開發代理經外洩防火牆連結 GitHub Issues 與雲端代理隊友的系統架構圖">
+          <figcaption>強制執行 <code>hop &lt;= max_hops</code> 防無限互踢機制，並鎖定共用看板 Issue <code>#1</code> 禁止誤關。</figcaption>
+        </figure>
+      </section>
+
+      <section id="firewall">
+        <h2>Fail-Closed 外洩阻斷防火牆（退出碼 <code>3</code>）</h2>
+        <p>每次派工、留言、結案或求助皆先經過本機檢查才傳給 <code>gh</code>；原始機密與本機路徑絕不會回印在錯誤訊息或 MCP 回傳內。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>規則分類</th>
+                <th>涵蓋偵測範圍</th>
+                <th>防誤報保護</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>secret_token</code></td>
+                <td>13 大金鑰家族：GitHub（<code>ghp_</code> 等）、<code>xai-</code>、<code>sk-</code>、<code>AIza</code>、AWS、Slack、Cloudflare、PEM 私鑰</td>
+                <td>左邊界驗證避免誤殺 <code>task-dispatch-...</code> 等正常字詞</td>
+              </tr>
+              <tr>
+                <td><code>local_path</code></td>
+                <td>Windows、WSL <code>/mnt/</code>、macOS <code>/Users/</code>、Linux <code>/home/</code> 與容器掛載路徑</td>
+                <td>URL 邊界防護確保公開網址如 <code>https://example.com/users/alice</code> 正常放行</td>
+              </tr>
+              <tr>
+                <td><code>custom_blocklist</code></td>
+                <td>聯集合併設定檔、<code>AGENT_BUS_BLOCKLIST</code> 與 CLI 黑名單（不覆寫遺漏）</td>
+                <td>設定檔遺失或 JSON 損壞時立即回報 <code>ConfigError</code> 拒送</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="mcp">
+        <h2>8 項 Stdio MCP 工具與退出碼</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>MCP 工具</th>
+                <th>核心功能</th>
+                <th>需指定 Repo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>bus_check_outbound</code></td><td>本機執行外洩防火牆掃描</td><td>免</td></tr>
+              <tr><td><code>bus_doctor</code></td><td>檢查 <code>gh</code> 登入狀態、倉庫權限、看板 #1 與標籤</td><td>是</td></tr>
+              <tr><td><code>bus_inbox</code></td><td>拉取看板動態、<code>to:&lt;agent&gt;</code> 任務與求助單</td><td>是</td></tr>
+              <tr><td><code>bus_board</code></td><td>列出開啟中任務與共用看板標記</td><td>是</td></tr>
+              <tr><td><code>bus_dispatch</code></td><td>校驗 hop 上限與防火牆後透過 stdin 安全開單</td><td>是</td></tr>
+              <tr><td><code>bus_done</code></td><td>留言附成品、標記 <code>status:done</code>、關單並同步看板</td><td>是</td></tr>
+              <tr><td><code>bus_note</code></td><td>於共用看板 #1 留下經防火牆檢查的進度紀錄</td><td>是</td></tr>
+              <tr><td><code>bus_escalate</code></td><td>標記 <code>need:human</code> 請求人工介入但不關單</td><td>是</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">CLI 退出碼：<span class="num"><code>0</code></span> 成功 · <span class="num"><code>2</code></span> 設定／迴圈錯誤 · <span class="num"><code>3</code></span> 防火牆攔截 · <span class="num"><code>4</code></span> <code>gh</code> 執行錯誤。延伸架構閱讀：<a href="https://ai-purplemaple.com/articles/gcs-cas-lockless-state-concurrency.html">GCS 無鎖併發實戰</a> 與 <a href="https://ai-purplemaple.com/learn/guides/llm-rag-agent-system-design-interview.html">AI Agent 系統設計面試指南</a>。</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <strong>gh-agent-bus</strong>
+  <span>由 <a href="https://ai-purplemaple.com/">紫楓（Purple Maple）</a> 開發之獨立開源 MIT 專案（與 GitHub、xAI、OpenAI 或 Anthropic 無關）。</span>
+  <a href="https://github.com/tbpfs/gh-agent-bus/releases">版本下載</a>
+  <a href="https://github.com/tbpfs/gh-agent-bus/issues">回報問題</a>
+  <a href="https://ai-purplemaple.com/">ai-purplemaple.com</a>
+</footer>
+<script defer src="site.js?v=1"></script>
+</body>
+</html>
